@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: project_management_schema
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  
+  web:
+    build: .
+    ports:
+     - 5000:5000
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://${DB_USER}:${DB_PASSWORD}@db:5432/project_management_schema
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

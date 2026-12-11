@@ -1,0 +1,7 @@
+.myenv
+.env
+.git
+*.log
+*.db
+__pycache__
+database.py

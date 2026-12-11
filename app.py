@@ -15,7 +15,7 @@ from routes.report import report_bp
 
 def create_app(config_class=DevelopmentConfig):
     app=Flask(__name__)
-    app.secret_key=os.environ.get("FLASK-SECRET-KEY","dev-secret-key-fallback-for-testing")
+    app.secret_key=os.environ.get("FLASK_SECRET_KEY","dev-secret-key-fallback-for-testing")
     app.config.from_object(config_class)
 
     db.init_app(app)
@@ -67,4 +67,4 @@ def create_app(config_class=DevelopmentConfig):
     
 if __name__=="__main__":
     app=create_app(DevelopmentConfig)
-    app.run(debug=app.config["DEBUG"],port=5000)
+    app.run(host="0.0.0.0",debug=app.config["DEBUG"],port=5000)
